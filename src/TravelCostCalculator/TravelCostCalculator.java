@@ -51,8 +51,13 @@ public class TravelCostCalculator {
                 System.out.println("Enter number of person");
                 int person = sc.nextInt();
 
-                System.out.printf("Cost per person is: %.2f euros%n", t.calculateCostPerPerson(totalCost, person));
+                double result = t.calculateCostPerPerson(totalCost, person);
 
+                if (result == -1) {
+                    System.out.println("Number of people must be greater than 0");
+                } else {
+                    System.out.printf("Cost per person is: %.2f euros%n", result);
+                }
             }
         
             System.out.println("TRAVEL COST CALCULATOR ");
