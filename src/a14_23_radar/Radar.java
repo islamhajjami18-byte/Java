@@ -9,22 +9,34 @@ public class Radar {
     }
 
     public float fine(int distanceMeters, int durationSeconds, int maxSpeed) {
-        float excess = speed(distanceMeters, durationSeconds) - maxSpeed;
+        float speed = speed(distanceMeters, durationSeconds);
 
-        if (excess < 1) return 0f;
-        if (excess < 31) return 100f;
-        if (excess < 51) return 300f;
-        if (excess < 61) return 400f;
-        if (excess < 71) return 500f;
-        return 600f;
+        if (speed < maxSpeed + 1) {
+            return 0;
+        } else if (speed < maxSpeed + 31) {
+            return 100;
+        } else if (speed < maxSpeed + 51) {
+            return 300;
+        } else if (speed < maxSpeed + 61) {
+            return 400;
+        } else if (speed < maxSpeed + 71) {
+            return 500;
+        } else {
+            return 600;
+        }
     }
 
     public byte points(int distanceMeters, int durationSeconds, int maxSpeed) {
-        float excess = speed(distanceMeters, durationSeconds) - maxSpeed;
+        float speed = speed(distanceMeters, durationSeconds);
 
-        if (excess < 31) return 0;
-        if (excess < 51) return 2;
-        if (excess < 61) return 4;
-        return 6;
+        if (speed < maxSpeed + 31) {
+            return 0;
+        } else if (speed < maxSpeed + 51) {
+            return 2;
+        } else if (speed < maxSpeed + 61) {
+            return 4;
+        } else {
+            return 6;
+        }
     }
 }
