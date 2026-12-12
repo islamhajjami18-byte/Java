@@ -61,8 +61,5 @@ public class ArrayStatistics {
             return min;
         }
 
-
-
-
    } 
 
